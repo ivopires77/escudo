@@ -175,6 +175,24 @@ aside{position:sticky;top:16px}
 </div>
 </div>
 
+<div class="blk" id="rastros">
+<h2>Sem rastros no celular</h2>
+<p class="lead2">Ninguém precisa saber. O perfil já não fala de pornografia em lugar nenhum. Faça também o seguinte:</p>
+<div class="opts">
+<div><span class="tag">Este site</span><h3>Não deixe atalho</h3><ul>
+<li><b>Não</b> adicione o site à Tela de Início.</li>
+<li>Abra numa aba de <b>Navegação Privada</b> do Safari. Não fica no histórico. Só que o plano e o contador não ficam salvos lá: anote os dias em outro lugar, se quiser.</li>
+<li>Se abriu numa aba normal: Ajustes › Apps › Safari › <b>Limpar Histórico e Dados</b>.</li></ul></div>
+<div><span class="tag">O perfil</span><h3>Aparece como DNS</h3><ul>
+<li>Em Ajustes › Geral › VPN e Gerenciamento de Dispositivos ele se chama <b>Configuração de DNS</b>.</li>
+<li>O arquivo baixado some depois de instalar.</li>
+<li>Quem entrar nos detalhes do perfil vê o endereço do serviço de filtro (ex.: cleanbrowsing.org). Fora isso, nada.</li></ul></div>
+<div><span class="tag">Tempo de Uso</span><h3>Parece ajuste comum</h3><ul>
+<li>Limitar Sites Adultos e Instalar Apps: Não Permitir são ajustes normais do iPhone, usados por muita gente.</li>
+<li>Para a pessoa do código, basta dizer que quer usar menos o celular.</li></ul></div>
+</div>
+</div>
+
 <div class="warn">
 <h3>Para o bloqueio segurar</h3>
 <ul>
@@ -195,7 +213,7 @@ const DNS=[
  {id:"ag",n:"AdGuard Família",url:"https://family.adguard-dns.com/dns-query",ip:["94.140.14.15","94.140.15.16","2a10:50c0::bad1:ff","2a10:50c0::bad2:ff"],note:"Bloqueia pornografia, propaganda e força a Busca Segura."}];
 const TA="Ajustes › Tempo de Uso › Restrições de Conteúdo e Privacidade (ligue no topo)";
 const PLAN=[
- {id:"perfil",t:"Instale o perfil Escudo",s:"Abra este site <b>no Safari</b> e toque em Baixar perfil › Permitir. Depois Ajustes › Perfil Baixado › Instalar. O iPhone pede o Face ID ou o código dele: é normal."},
+ {id:"perfil",t:"Instale o perfil",s:"Abra este site <b>no Safari</b> e toque em Baixar perfil › Permitir. Depois Ajustes › Perfil Baixado › Instalar. O iPhone pede o Face ID ou o código dele: é normal. Nos Ajustes ele aparece só como <b>Configuração de DNS</b>."},
  {id:"web",t:"Ligue o Limitar Sites Adultos",s:TA+" › Restrições de Conteúdo › Conteúdo da Web › <b>Limitar Sites Adultos</b>. Continua valendo no Safari mesmo sem o perfil."},
  {id:"apps",t:"Bloqueie a instalação de apps",s:TA+" › Compras na iTunes e App Store › <b>Instalar Apps: Não Permitir</b>. Impede baixar VPN e navegadores que furam o filtro. Seus apps continuam funcionando."},
  {id:"gatilho",t:"Corte os apps-gatilho",s:"Apague ou limite os apps que te puxam. Veja o guia <a href=\"#gatilho\">Apps que são gatilho</a>."},
@@ -203,8 +221,8 @@ const PLAN=[
  {id:"outros",t:"Proteja os outros aparelhos",s:"iPad: instale este mesmo perfil. Computador: troque o DNS para <b>185.228.168.168</b> e <b>185.228.169.168</b>. Se não tiver outro aparelho, marque como feito."}];
 const $=i=>document.getElementById(i);
 // Para lançar um perfil novo: some 1 em VERSION e adicione a novidade no topo de NEWS.
-const VERSION=7;
-const NEWS=[{v:7,d:"19/12/2026",t:"Site novo para uso pessoal: plano em 6 passos, guia de apps-gatilho e contador de dias."},{v:6,d:"19/12/2026",t:"Guia corrigido: o filtro do próprio iPhone (Limitar Sites Adultos) segura o Safari mesmo se o perfil for apagado."},{v:5,d:"19/12/2026",t:"Novo guia: como bloquear o X e o download dele, e qual senha o iPhone pede na instalação."}];
+const VERSION=8;
+const NEWS=[{v:8,d:"19/12/2026",t:"Perfil discreto: aparece só como Configuração de DNS. Novo guia Sem rastros."},{v:7,d:"19/12/2026",t:"Site novo para uso pessoal: plano em 6 passos, guia de apps-gatilho e contador de dias."},{v:6,d:"19/12/2026",t:"Guia corrigido: o filtro do próprio iPhone (Limitar Sites Adultos) segura o Safari mesmo se o perfil for apagado."},{v:5,d:"19/12/2026",t:"Novo guia: como bloquear o X e o download dele, e qual senha o iPhone pede na instalação."}];
 let st={dns:"cb",plan:{},start:""};
 try{const o=JSON.parse(localStorage.getItem("escudo4")||"null");if(o&&DNS.some(d=>d.id===o.dns))st.dns=o.dns}catch(e){}
 try{const s=JSON.parse(localStorage.getItem("escudo7")||"null");if(s)st={dns:DNS.some(d=>d.id===s.dns)?s.dns:st.dns,plan:{...s.plan},start:typeof s.start==="string"?s.start:""}}catch(e){}
@@ -238,14 +256,14 @@ const k=(n,v)=>`<key>${n}</key>`+(typeof v==="boolean"?(v?"<true/>":"<false/>"):
 const dict=o=>`<dict>${Object.entries(o).map(([a,b])=>k(a,b)).join("")}</dict>`;
 function build(){
  const base="br.escudo.pessoal",d=DNS.find(x=>x.id===st.dns);
- const pl=[{PayloadType:"com.apple.dnsSettings.managed",PayloadVersion:1,PayloadIdentifier:base+".dns",PayloadUUID:uid(),PayloadDisplayName:"Filtro de sites adultos",DNSSettings:{DNSProtocol:"HTTPS",ServerURL:d.url,ServerAddresses:d.ip}}];
- const top={PayloadType:"Configuration",PayloadVersion:1,PayloadIdentifier:base,PayloadUUID:uid(),PayloadDisplayName:"Escudo",PayloadDescription:"Versão "+VERSION+". Filtro contra pornografia. Nenhum app é bloqueado.",PayloadOrganization:"Escudo",PayloadRemovalDisallowed:false};
+ const pl=[{PayloadType:"com.apple.dnsSettings.managed",PayloadVersion:1,PayloadIdentifier:base+".dns",PayloadUUID:uid(),PayloadDisplayName:"DNS",DNSSettings:{DNSProtocol:"HTTPS",ServerURL:d.url,ServerAddresses:d.ip}}];
+ const top={PayloadType:"Configuration",PayloadVersion:1,PayloadIdentifier:base,PayloadUUID:uid(),PayloadDisplayName:"Configuração de DNS",PayloadDescription:"Configuração de DNS.",PayloadRemovalDisallowed:false};
  return `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0">${dict(top).replace(/<\/dict>$/,"<key>PayloadContent</key><array>"+pl.map(dict).join("")+"</array></dict>")}</plist>`;
 }
 const msg=t=>$("msg").textContent=t;
 $("dl").onclick=()=>{
  const url=URL.createObjectURL(new Blob([build()],{type:"application/x-apple-aspen-config"}));
- const a=document.createElement("a");a.href=url;a.download="Escudo.mobileconfig";document.body.appendChild(a);a.click();a.remove();
+ const a=document.createElement("a");a.href=url;a.download="DNS.mobileconfig";document.body.appendChild(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(url),60000);
  msg(navigator.standalone?"Se nada aparecer, abra o site no Safari e baixe por lá. Depois vá em Ajustes › Perfil Baixado.":"Toque em Permitir. Depois vá em Ajustes › Perfil Baixado.");
  try{localStorage.setItem("escudo_ver",VERSION)}catch(e){}

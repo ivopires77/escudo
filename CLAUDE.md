@@ -6,8 +6,9 @@ Endereço: https://ivopires77.github.io/escudo/
 ## Objetivo
 Uso pessoal: ajudar o Ivo contra pornografia. O site tem o filtro, um plano em 6 passos (salvo no aparelho), guia de apps-gatilho, dicas para a hora do impulso e um contador de dias. Tom de apoio, sem julgamento.
 
-## O que o perfil faz hoje (versão 7)
+## O que o perfil faz hoje (versão 8)
 - Só filtro de DNS contra sites adultos (`com.apple.dnsSettings.managed`, DoH). Não tem mais payload de restrições.
+- **Discreto:** nada no iPhone pode revelar o objetivo. O perfil aparece só como "Configuração de DNS" (sem organização, payload "DNS", arquivo `DNS.mobileconfig`). Não usar "Escudo", "pornografia" ou "adulto" em nada que vá para o iPhone.
 - Padrão: CleanBrowsing Família. Opções: Cloudflare Família e AdGuard Família.
 - **Nenhum app é bloqueado.** Classificação por idade bloqueou o app do Claude, por isso foi removida.
 
