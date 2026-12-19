@@ -161,19 +161,49 @@ aside{position:sticky;top:16px}
 <div class="steps">
 <div><b>Abra no Safari</b>Precisa ser o Safari. O Chrome no iPhone não instala perfis.</div>
 <div><b>Baixe</b>Toque em "Baixar perfil" e depois em Permitir.</div>
-<div><b>Instale</b>Ajustes › Perfil Baixado › Instalar. Digite o código do iPhone.</div>
+<div><b>Instale</b>Ajustes › Perfil Baixado › Instalar. O iPhone pede o Face ID ou o código de desbloqueio dele. É normal: não é o código do Tempo de Uso.</div>
 <div><b>Vire app</b>No Safari, toque em Compartilhar › Adicionar à Tela de Início. Quando sair perfil novo, aparece um aviso amarelo no topo.</div>
-<div><b>Tranque</b>Ative o Tempo de Uso com um código que outra pessoa cria para você.</div>
+<div><b>Tranque</b>Peça para outra pessoa criar o código do Tempo de Uso. É ele que impede você de desfazer o bloqueio.</div>
 </div>
 <div class="warn">
 <h3>Para o bloqueio segurar</h3>
 <ul>
 <li>O iPhone mostra "Não verificado" porque o perfil é caseiro. É normal.</li>
-<li>Sem senha de remoção, dá para apagar o perfil em Ajustes › Geral › VPN e Gerenciamento de Dispositivos.</li>
+<li>Num iPhone comum, o perfil pode ser apagado em Ajustes › Geral › VPN e Gerenciamento de Dispositivos. Quem segura o bloqueio é o Tempo de Uso com o código de outra pessoa.</li>
 <li>Um app de VPN pode furar o filtro de sites. Use o CleanBrowsing, que bloqueia os sites de VPN, e não instale apps de VPN.</li>
 <li>Instale só este perfil. Se já instalou um perfil antigo, apague ele antes.</li>
 <li>Para mudar uma regra, gere de novo e instale por cima. O perfil novo substitui o antigo.</li>
 </ul>
+</div>
+<style>
+.x{margin-top:26px}
+.x h2{margin-bottom:6px}
+.x>p{color:var(--mute);margin:0 0 14px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.opts{grid-template-columns:1fr}}
+.opts>div{background:var(--soft);border-radius:16px;padding:18px}
+.opts h3{font-size:19px;font-weight:900;margin-bottom:8px}
+.opts ol{margin:0;padding-left:20px}.opts li{margin:5px 0}
+.opts code{background:var(--bg);border-radius:6px;padding:1px 6px;font-weight:700}
+.tag{display:inline-block;background:var(--sun);color:#10162e;font-size:13px;font-weight:900;border-radius:99px;padding:2px 10px;margin-bottom:8px}
+</style>
+<div class="x">
+<h2>Bloquear o X</h2>
+<p>O perfil não consegue bloquear um app pelo nome num iPhone comum. Use as duas partes abaixo juntas: o app do X para de funcionar e não dá para instalar de novo sem o código.</p>
+<div class="opts">
+<div><span class="tag">Parte 1 · bloqueia o X inteiro</span><h3>NextDNS (grátis)</h3><ol>
+<li>Crie uma conta em nextdns.io.</li>
+<li><b>Parental Control</b>: ative <b>Block Pornography</b> e <b>Enforce SafeSearch</b>.</li>
+<li><b>Denylist</b>: adicione <code>x.com</code>, <code>twitter.com</code>, <code>twimg.com</code> e <code>t.co</code>.</li>
+<li><b>Setup</b>: abra o link apple.nextdns.io e instale o perfil.</li>
+<li>Apague o perfil Escudo antes, para não ter dois filtros.</li></ol></div>
+<div><span class="tag">Parte 2 · bloqueia o download</span><h3>Tempo de Uso</h3><ol>
+<li>Ajustes › Tempo de Uso › Restrições de Conteúdo e Privacidade.</li>
+<li>Compras na iTunes e App Store › <b>Instalar Apps: Não Permitir</b>.</li>
+<li>Os apps que você já tem, incluindo o Claude, continuam funcionando.</li>
+<li>Para instalar um app novo, a pessoa com o código libera na hora.</li>
+<li>Se o X já estiver instalado: Limites de Apps › X › 1 minuto › <b>Bloquear ao Fim do Limite</b>.</li></ol></div>
+</div>
 </div>
 </div></section>
 
@@ -194,8 +224,8 @@ const RULES=[
 const APPS=[];
 const $=i=>document.getElementById(i);
 // Para lançar um perfil novo: some 1 em VERSION e adicione a novidade no topo de NEWS.
-const VERSION=4;
-const NEWS=[{v:4,d:"19/12/2026",t:"Bloqueia só sites adultos. Nenhum app é bloqueado."},{v:3,d:"19/12/2026",t:"Conteúdo adulto sempre bloqueado, apps comuns liberados e X bloqueado."}];
+const VERSION=5;
+const NEWS=[{v:5,d:"19/12/2026",t:"Novo guia: como bloquear o X e o download dele, e qual senha o iPhone pede na instalação."},{v:4,d:"19/12/2026",t:"Bloqueia só sites adultos. Nenhum app é bloqueado."},{v:3,d:"19/12/2026",t:"Conteúdo adulto sempre bloqueado, apps comuns liberados e X bloqueado."}];
 let st={age:"f",dns:"cb",dnsOn:true,rules:{},apps:{},name:"Escudo"};
 RULES.forEach(r=>st.rules[r.id]=!!r.on);APPS.forEach(a=>st.apps[a[1]]=!!a[2]);
 try{const s=JSON.parse(localStorage.getItem("escudo4")||"null");if(s)st={...st,...s,age:"f",dnsOn:true,rules:{...st.rules,...s.rules},apps:{...st.apps,...s.apps}}}catch(e){}
