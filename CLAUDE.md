@@ -3,7 +3,7 @@
 Site pessoal (GitHub Pages) que gera um perfil `.mobileconfig` para o iPhone do Ivo.
 Endereço: https://ivopires77.github.io/escudo/
 
-## O que o perfil faz hoje (versão 5)
+## O que o perfil faz hoje (versão 6)
 - Só filtro de DNS contra sites adultos (`com.apple.dnsSettings.managed`, DoH).
 - Padrão: CleanBrowsing Família. Opções: Cloudflare Família e AdGuard Família.
 - **Nenhum app é bloqueado.** Classificação por idade bloqueou o app do Claude, por isso foi removida.
@@ -12,6 +12,7 @@ Endereço: https://ivopires77.github.io/escudo/
 ## Limites já testados no iPhone do Ivo (não supervisionado)
 - Senha de remoção (`com.apple.profileRemovalPassword`) é ignorada: o perfil é removido sem senha.
 - `blockedAppBundleIDs` só funciona em aparelho supervisionado.
+- O código do Tempo de Uso não impede apagar o perfil. Segunda camada no guia: Tempo de Uso › Limitar Sites Adultos (vale no Safari mesmo sem o perfil) + Instalar Apps: Não Permitir (barra apps de VPN).
 - Bloquear só o X: guia na página (NextDNS com denylist + Tempo de Uso "Instalar Apps: Não Permitir").
 - Na instalação o iPhone pede Face ID / código do aparelho, não o do Tempo de Uso.
 
