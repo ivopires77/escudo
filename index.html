@@ -65,6 +65,9 @@ label.f{display:block;font-weight:800;margin:12px 0 6px}
 select,.txt{width:100%;font-size:16px;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);color:var(--ink)}
 select:focus,.txt:focus{outline:3px solid var(--sun);border-color:var(--blue)}
 .note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.nxs{margin:12px 0 0;padding-left:20px;font-size:15px}.nxs li{margin:5px 0}
+#nxMsg.bad{color:#c62828;font-weight:800}
+.dl:disabled{opacity:.5;cursor:not-allowed}
 .plan{list-style:none;margin:0;padding:0}
 .plan li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
 .plan li:first-child{border-top:0;padding-top:4px}
@@ -79,10 +82,24 @@ select:focus,.txt:focus{outline:3px solid var(--sun);border-color:var(--blue)}
 <div>
 <section class="card">
 <h2>Filtro contra pornografia</h2>
-<p class="sub">Vale para o iPhone inteiro: Safari, apps, Wi-Fi e 4G/5G. Nenhum app é bloqueado: todos continuam funcionando.</p>
+<p class="sub">Vale para o iPhone inteiro: Safari, apps, Wi-Fi e 4G/5G. Só o NextDNS corta os apps que você escolher; nos outros, todos os apps funcionam.</p>
 <label class="f" for="dns">Serviço de filtro</label>
 <select id="dns"></select>
 <p class="note" id="dnsNote"></p>
+<div id="nxBox" hidden>
+<label class="f" for="nxid">ID do NextDNS</label>
+<input class="txt" id="nxid" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ex.: a1b2c3">
+<p class="note" id="nxMsg"></p>
+<ol class="nxs">
+<li>Numa aba de Navegação Privada, crie uma conta grátis em <b>nextdns.io</b>.</li>
+<li><b>Parental Control › Categories</b>: adicione <b>Porn</b>.</li>
+<li><b>Parental Control › Websites, Apps &amp; Games</b>: adicione <b>X (Twitter)</b> e outros apps-gatilho (Reddit, TikTok…).</li>
+<li>Ainda em Parental Control, ligue <b>SafeSearch</b>, <b>YouTube Restricted Mode</b> e <b>Block Bypass Methods</b> (barra VPN e proxy).</li>
+<li><b>Settings › Logs</b>: desligue, para não guardar histórico.</li>
+<li>Na aba <b>Setup</b>, copie o <b>ID</b> (6 letras e números) e cole acima.</li>
+</ol>
+<p class="note">O plano grátis cobre 300 mil consultas por mês, o que costuma bastar para um celular. Se passar disso, o bloqueio para até o mês virar: em <b>Analytics</b> dá para acompanhar.</p>
+</div>
 </section>
 
 <section class="card">
@@ -186,7 +203,7 @@ aside{position:sticky;top:16px}
 <div><span class="tag">O perfil</span><h3>Aparece como DNS</h3><ul>
 <li>Em Ajustes › Geral › VPN e Gerenciamento de Dispositivos ele se chama <b>Configuração de DNS</b>.</li>
 <li>O arquivo baixado some depois de instalar.</li>
-<li>Quem entrar nos detalhes do perfil vê o endereço do serviço de filtro (ex.: cleanbrowsing.org). Fora isso, nada.</li></ul></div>
+<li>Quem entrar nos detalhes do perfil vê o endereço do serviço de filtro (ex.: nextdns.io ou cleanbrowsing.org). Fora isso, nada.</li></ul></div>
 <div><span class="tag">Tempo de Uso</span><h3>Parece ajuste comum</h3><ul>
 <li>Limitar Sites Adultos e Instalar Apps: Não Permitir são ajustes normais do iPhone, usados por muita gente.</li>
 <li>Para a pessoa do código, basta dizer que quer usar menos o celular.</li></ul></div>
@@ -208,6 +225,7 @@ aside{position:sticky;top:16px}
 <script>
 {
 const DNS=[
+ {id:"nx",n:"NextDNS (sua lista: pornografia + X)",note:"Bloqueia pornografia e os apps que você escolher, como o X, mesmo dentro do app. Precisa de conta grátis.",ip:["45.90.28.0","45.90.30.0","2a07:a8c0::","2a07:a8c1::"]},
  {id:"cb",n:"CleanBrowsing Família (mais rígido)",url:"https://doh.cleanbrowsing.org/doh/family-filter/",ip:["185.228.168.168","185.228.169.168","2a0d:2a00:1::","2a0d:2a00:2::"],note:"Bloqueia pornografia, sites de VPN/proxy e força a Busca Segura no Google, Bing e YouTube. Recomendado."},
  {id:"cf",n:"Cloudflare Família (mais rápido)",url:"https://family.cloudflare-dns.com/dns-query",ip:["1.1.1.3","1.0.0.3","2606:4700:4700::1113","2606:4700:4700::1003"],note:"Bloqueia pornografia e sites maliciosos. Não força a Busca Segura."},
  {id:"ag",n:"AdGuard Família",url:"https://family.adguard-dns.com/dns-query",ip:["94.140.14.15","94.140.15.16","2a10:50c0::bad1:ff","2a10:50c0::bad2:ff"],note:"Bloqueia pornografia, propaganda e força a Busca Segura."}];
@@ -221,11 +239,11 @@ const PLAN=[
  {id:"outros",t:"Proteja os outros aparelhos",s:"iPad: instale este mesmo perfil. Computador: troque o DNS para <b>185.228.168.168</b> e <b>185.228.169.168</b>. Se não tiver outro aparelho, marque como feito."}];
 const $=i=>document.getElementById(i);
 // Para lançar um perfil novo: some 1 em VERSION e adicione a novidade no topo de NEWS.
-const VERSION=8;
-const NEWS=[{v:8,d:"19/12/2026",t:"Perfil discreto: aparece só como Configuração de DNS. Novo guia Sem rastros."},{v:7,d:"19/12/2026",t:"Site novo para uso pessoal: plano em 6 passos, guia de apps-gatilho e contador de dias."},{v:6,d:"19/12/2026",t:"Guia corrigido: o filtro do próprio iPhone (Limitar Sites Adultos) segura o Safari mesmo se o perfil for apagado."},{v:5,d:"19/12/2026",t:"Novo guia: como bloquear o X e o download dele, e qual senha o iPhone pede na instalação."}];
-let st={dns:"cb",plan:{},start:""};
+const VERSION=9;
+const NEWS=[{v:9,d:"19/12/2026",t:"Nova opção NextDNS: bloqueia pornografia e o X, mesmo dentro do app."},{v:8,d:"19/12/2026",t:"Perfil discreto: aparece só como Configuração de DNS. Novo guia Sem rastros."},{v:7,d:"19/12/2026",t:"Site novo para uso pessoal: plano em 6 passos, guia de apps-gatilho e contador de dias."},{v:6,d:"19/12/2026",t:"Guia corrigido: o filtro do próprio iPhone (Limitar Sites Adultos) segura o Safari mesmo se o perfil for apagado."},{v:5,d:"19/12/2026",t:"Novo guia: como bloquear o X e o download dele, e qual senha o iPhone pede na instalação."}];
+let st={dns:"cb",nx:"",plan:{},start:""};
 try{const o=JSON.parse(localStorage.getItem("escudo4")||"null");if(o&&DNS.some(d=>d.id===o.dns))st.dns=o.dns}catch(e){}
-try{const s=JSON.parse(localStorage.getItem("escudo7")||"null");if(s)st={dns:DNS.some(d=>d.id===s.dns)?s.dns:st.dns,plan:{...s.plan},start:typeof s.start==="string"?s.start:""}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("escudo7")||"null");if(s)st={dns:DNS.some(d=>d.id===s.dns)?s.dns:st.dns,nx:typeof s.nx==="string"?s.nx:"",plan:{...s.plan},start:typeof s.start==="string"?s.start:""}}catch(e){}
 const save=()=>{try{localStorage.setItem("escudo7",JSON.stringify(st))}catch(e){}};
 
 $("dns").innerHTML=DNS.map(d=>`<option value="${d.id}">${d.n}</option>`).join("");
@@ -235,6 +253,11 @@ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${Str
 function sync(){
  $("dns").value=st.dns;
  $("dnsNote").textContent=DNS.find(d=>d.id===st.dns).note;
+ const isNx=st.dns==="nx",nxOk=/^[0-9a-f]{6}$/.test(st.nx);
+ $("nxBox").hidden=!isNx;if(document.activeElement!==$("nxid"))$("nxid").value=st.nx;
+ $("nxMsg").textContent=!isNx?"":nxOk?"ID certo.":st.nx?"O ID tem 6 caracteres, só letras de a a f e números.":"Cole o ID para liberar o download.";
+ $("nxMsg").className="note"+(isNx&&st.nx&&!nxOk?" bad":"");
+ $("dl").disabled=isNx&&!nxOk;
  PLAN.forEach(p=>$("p_"+p.id).checked=!!st.plan[p.id]);
  $("count").textContent=PLAN.filter(p=>st.plan[p.id]).length+" de "+PLAN.length;
  $("start").value=st.start;$("start").max=iso(new Date());
@@ -246,6 +269,8 @@ function sync(){
  save();
 }
 $("dns").onchange=e=>{st.dns=e.target.value;sync()};
+$("nxid").oninput=e=>{st.nx=e.target.value.trim().toLowerCase().replace(/^.*nextdns\.io\//,"").slice(0,6);sync()};
+$("nxid").onchange=()=>{$("nxid").value=st.nx};
 PLAN.forEach(p=>$("p_"+p.id).onchange=e=>{st.plan[p.id]=e.target.checked;sync()});
 $("start").onchange=e=>{st.start=e.target.value;sync()};
 $("hoje").onclick=()=>{st.start=iso(new Date());sync()};
@@ -256,7 +281,7 @@ const k=(n,v)=>`<key>${n}</key>`+(typeof v==="boolean"?(v?"<true/>":"<false/>"):
 const dict=o=>`<dict>${Object.entries(o).map(([a,b])=>k(a,b)).join("")}</dict>`;
 function build(){
  const base="br.escudo.pessoal",d=DNS.find(x=>x.id===st.dns);
- const pl=[{PayloadType:"com.apple.dnsSettings.managed",PayloadVersion:1,PayloadIdentifier:base+".dns",PayloadUUID:uid(),PayloadDisplayName:"DNS",DNSSettings:{DNSProtocol:"HTTPS",ServerURL:d.url,ServerAddresses:d.ip}}];
+ const pl=[{PayloadType:"com.apple.dnsSettings.managed",PayloadVersion:1,PayloadIdentifier:base+".dns",PayloadUUID:uid(),PayloadDisplayName:"DNS",DNSSettings:{DNSProtocol:"HTTPS",ServerURL:d.id==="nx"?"https://apple.dns.nextdns.io/"+st.nx:d.url,ServerAddresses:d.ip}}];
  const top={PayloadType:"Configuration",PayloadVersion:1,PayloadIdentifier:base,PayloadUUID:uid(),PayloadDisplayName:"Configuração de DNS",PayloadDescription:"Configuração de DNS.",PayloadRemovalDisallowed:false};
  return `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0">${dict(top).replace(/<\/dict>$/,"<key>PayloadContent</key><array>"+pl.map(dict).join("")+"</array></dict>")}</plist>`;
 }
