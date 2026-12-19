@@ -88,9 +88,8 @@ select:focus,.txt:focus{outline:3px solid var(--sun);border-color:var(--blue)}
 <main><div class="wrap grid">
 <div>
 <section class="card">
-<h2>Bloqueio de conteúdo adulto</h2>
-<p class="sub">Sempre ligado, sem opção de desligar: sites pornográficos, conteúdo explícito, filmes para maiores e apps adultos.</p>
-<p class="note"><b>Apps liberados:</b> Instagram, WhatsApp, TikTok, YouTube, Telegram, jogos e os demais apps comuns.<br><b>Bloqueado:</b> o X e apps classificados só para adultos.</p>
+<h2>Bloqueio de sites adultos</h2>
+<p class="sub">Sempre ligado, sem opção de desligar. Nenhum app é bloqueado: todos continuam funcionando normalmente.</p>
 <div class="ages" id="ages" hidden></div>
 </section>
 
@@ -104,23 +103,16 @@ select:focus,.txt:focus{outline:3px solid var(--sun);border-color:var(--blue)}
 </section>
 
 <section class="card">
-<h2>Regras do aparelho</h2>
+<h2>Regras extras (opcional)</h2>
 <div id="rules"></div>
 </section>
 
-<section class="card">
-<h2>App bloqueado</h2>
-<p class="sub">O X some da App Store porque é classificado só para adultos. Os outros apps ficam liberados.</p>
-<div class="apps" id="apps"></div>
-</section>
 
 <section class="card">
 <h2>Proteção do perfil</h2>
 <label class="f" for="pname">Nome do perfil</label>
 <input class="txt" id="pname" value="Escudo" maxlength="40">
-<label class="f" for="rmpass">Senha para remover (opcional)</label>
-<input class="txt" id="rmpass" type="password" autocomplete="new-password" placeholder="Sem senha, qualquer um remove">
-<p class="note">Dica: peça para uma pessoa de confiança digitar a senha sem te contar. Se você souber a senha, fica fácil desfazer o bloqueio num momento de fraqueza.</p>
+<input id="rmpass" type="hidden" value=""><div id="apps" hidden></div>
 </section>
 </div>
 
@@ -188,7 +180,7 @@ aside{position:sticky;top:16px}
 <script>
 {
 const AGES=[
- {id:"f",t:"Máximo",s:"12+",apps:300,mov:300,tv:500}];
+ {id:"f",t:"Livre",s:"todos",apps:1000,mov:1000,tv:1000}];
 const DNS=[
  {id:"cb",n:"CleanBrowsing Família (mais rígido)",url:"https://doh.cleanbrowsing.org/doh/family-filter/",ip:["185.228.168.168","185.228.169.168","2a0d:2a00:1::","2a0d:2a00:2::"],note:"Bloqueia pornografia, sites de VPN/proxy e força a Busca Segura no Google, Bing e YouTube."},
  {id:"cf",n:"Cloudflare Família (mais rápido)",url:"https://family.cloudflare-dns.com/dns-query",ip:["1.1.1.3","1.0.0.3","2606:4700:4700::1113","2606:4700:4700::1003"],note:"Bloqueia pornografia e sites maliciosos. Não força a Busca Segura."},
@@ -199,12 +191,11 @@ const RULES=[
  {id:"gc",t:"Bloquear estranhos no Game Center",s:"Adicionar amigos e partidas online",on:0},
  {id:"siri",t:"Siri sem palavrão",s:"E Siri desligada com a tela bloqueada",on:0},
  {id:"shot",t:"Bloquear capturas de tela",s:"Evita print de conversas e fotos",on:0}];
-const APPS=[
- ["X (Twitter)","com.atebits.Tweetie2",1]];
+const APPS=[];
 const $=i=>document.getElementById(i);
 // Para lançar um perfil novo: some 1 em VERSION e adicione a novidade no topo de NEWS.
-const VERSION=3;
-const NEWS=[{v:3,d:"19/12/2026",t:"Conteúdo adulto sempre bloqueado, apps comuns liberados e X bloqueado."}];
+const VERSION=4;
+const NEWS=[{v:4,d:"19/12/2026",t:"Bloqueia só sites adultos. Nenhum app é bloqueado."},{v:3,d:"19/12/2026",t:"Conteúdo adulto sempre bloqueado, apps comuns liberados e X bloqueado."}];
 let st={age:"f",dns:"cb",dnsOn:true,rules:{},apps:{},name:"Escudo"};
 RULES.forEach(r=>st.rules[r.id]=!!r.on);APPS.forEach(a=>st.apps[a[1]]=!!a[2]);
 try{const s=JSON.parse(localStorage.getItem("escudo4")||"null");if(s)st={...st,...s,age:"f",dnsOn:true,rules:{...st.rules,...s.rules},apps:{...st.apps,...s.apps}}}catch(e){}
@@ -223,10 +214,8 @@ function sync(){
  APPS.forEach((a,i)=>$("ap"+i).checked=st.apps[a[1]]);
  $("pname").value=st.name;
  const age=AGES.find(a=>a.id===st.age),items=[];
-items.push("Conteúdo explícito em músicas, podcasts e livros");
- items.push("Filmes para maiores (R) e séries TV-MA");
  if(st.dnsOn)items.push("Sites pornográficos ("+DNS.find(d=>d.id===st.dns).n.split(" (")[0]+")");
- items.push("Apps só para adultos somem da App Store, incluindo o X");
+ items.push("Nenhum app bloqueado");
  RULES.forEach(r=>st.rules[r.id]&&items.push(r.t.replace("Bloquear ","").replace(/^./,c=>c.toUpperCase())));
  const ap=APPS.filter(a=>st.apps[a[1]]).map(a=>a[0]);
  if($("rmpass").value)items.push("Senha para remover o perfil");
@@ -248,18 +237,18 @@ const dict=o=>`<dict>${Object.entries(o).map(([a,b])=>k(a,b)).join("")}</dict>`;
 function build(){
  const age=AGES.find(a=>a.id===st.age),R=st.rules,base="br.escudo.pessoal",pl=[];
  const r={PayloadType:"com.apple.applicationaccess",PayloadVersion:1,PayloadIdentifier:base+".restricoes",PayloadUUID:uid(),PayloadDisplayName:"Restrições de conteúdo",
-  ratingRegion:"us",ratingApps:age.apps,ratingMovies:age.mov,ratingTVShows:age.tv,allowExplicitContent:false};
+  ratingRegion:"us",ratingApps:age.apps,ratingMovies:age.mov,ratingTVShows:age.tv,allowExplicitContent:true};
  if(R.iap)r.allowInAppPurchases=false;
  if(R.pass)r.forceITunesStorePasswordEntry=true;
  if(R.gc){r.allowAddingGameCenterFriends=false;r.allowMultiplayerGaming=false}
  if(R.siri){r.forceAssistantProfanityFilter=true;r.allowAssistantWhileLocked=false}
  if(R.shot)r.allowScreenShot=false;
  const ap=APPS.filter(a=>st.apps[a[1]]).map(a=>a[1]);if(ap.length)r.blockedAppBundleIDs=ap;
- pl.push(r);
+ if(Object.keys(r).length>10)pl.push(r);
  if(st.dnsOn){const d=DNS.find(x=>x.id===st.dns);pl.push({PayloadType:"com.apple.dnsSettings.managed",PayloadVersion:1,PayloadIdentifier:base+".dns",PayloadUUID:uid(),PayloadDisplayName:"Filtro de sites adultos",DNSSettings:{DNSProtocol:"HTTPS",ServerURL:d.url,ServerAddresses:d.ip}})}
  const pw=$("rmpass").value;
  if(pw)pl.push({PayloadType:"com.apple.profileRemovalPassword",PayloadVersion:1,PayloadIdentifier:base+".senha",PayloadUUID:uid(),PayloadDisplayName:"Senha de remoção",RemovalPassword:pw});
- const top={PayloadType:"Configuration",PayloadVersion:1,PayloadIdentifier:base,PayloadUUID:uid(),PayloadDisplayName:st.name.trim()||"Escudo Família",PayloadDescription:"Versão "+VERSION+". Bloqueio de sites adultos e de apps por classificação.",PayloadOrganization:"Escudo",PayloadRemovalDisallowed:false};
+ const top={PayloadType:"Configuration",PayloadVersion:1,PayloadIdentifier:base,PayloadUUID:uid(),PayloadDisplayName:st.name.trim()||"Escudo Família",PayloadDescription:"Versão "+VERSION+". Bloqueio de sites adultos. Nenhum app é bloqueado.",PayloadOrganization:"Escudo",PayloadRemovalDisallowed:false};
  return `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0">${dict(top).replace(/<\/dict>$/,"<key>PayloadContent</key><array>"+pl.map(dict).join("")+"</array></dict>")}</plist>`;
 }
 const msg=t=>$("msg").textContent=t;
