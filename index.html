@@ -45,13 +45,12 @@ button,input,select{font:inherit}
 <header class="hero"><div class="wrap">
 <div>
 <h1>Escudo</h1>
-<p>Seu perfil de bloqueio para o iPhone. Escolha as regras, toque em baixar e instale em 1 minuto. Bloqueia pornografia em qualquer app ou navegador.</p>
+<p>Seu escudo contra pornografia no iPhone. Instale o filtro, siga o plano e deixe a chave com outra pessoa. Assim, o bloqueio aguenta mesmo na hora do impulso.</p>
 </div>
 <svg viewBox="0 0 240 260" aria-hidden="true">
 <path d="M120 12 215 48v74c0 62-40 108-95 128C65 230 25 184 25 122V48z" fill="#ffd23f"/>
 <path d="M120 34 195 62v60c0 50-31 88-75 105-44-17-75-55-75-105V62z" fill="#132f9e"/>
-<circle cx="96" cy="108" r="17" fill="#fff"/><path d="M68 178c0-26 13-42 28-42s28 16 28 42z" fill="#fff"/>
-<circle cx="146" cy="122" r="12" fill="#ffd23f"/><path d="M126 178c0-19 9-31 20-31s20 12 20 31z" fill="#ffd23f"/>
+<path d="M82 132l26 26 52-56" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 </div></header>
 
@@ -62,203 +61,191 @@ main{padding:26px 0 10px}
 .card{background:var(--soft);border-radius:18px;padding:20px;margin-bottom:18px}
 .card h2{font-size:22px;font-weight:900;margin-bottom:4px}
 .card .sub{color:var(--mute);margin:0 0 14px;font-size:15px}
-.row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}
-.row:first-of-type{border-top:0}
-.row b{display:block;font-weight:800}.row span{color:var(--mute);font-size:14px}
-.sw{position:relative;flex:none;width:52px;height:32px}
-.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
-.sw i{position:absolute;inset:0;border-radius:99px;background:var(--line);transition:.2s}
-.sw i::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px #0004}
-.sw input:checked+i{background:var(--ok)}.sw input:checked+i::after{left:24px}
-.sw input:focus-visible+i{outline:3px solid var(--sun);outline-offset:2px}
 label.f{display:block;font-weight:800;margin:12px 0 6px}
 select,.txt{width:100%;font-size:16px;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);color:var(--ink)}
 select:focus,.txt:focus{outline:3px solid var(--sun);border-color:var(--blue)}
 .note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.plan{list-style:none;margin:0;padding:0}
+.plan li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
+.plan li:first-child{border-top:0;padding-top:4px}
+.plan input{flex:none;width:28px;height:28px;margin:2px 0 0;accent-color:var(--ok);cursor:pointer}
+.plan label{cursor:pointer}
+.plan label>b{display:block;font-weight:900;font-size:17px}
+.plan span{display:block;color:var(--mute);font-size:15px}
+.plan span b{display:inline;font-size:inherit;color:var(--ink)}
+.plan li:has(input:checked) label>b{text-decoration:line-through;text-decoration-color:var(--ok);text-decoration-thickness:2px}
 </style>
 <main><div class="wrap grid">
 <div>
 <section class="card">
-<h2>Bloqueio de sites adultos</h2>
-<p class="sub">Sempre ligado, sem opção de desligar. Nenhum app é bloqueado: todos continuam funcionando normalmente.</p>
-</section>
-
-<section class="card">
 <h2>Filtro contra pornografia</h2>
-<p class="sub">Vale para o iPhone inteiro: Safari, apps, Wi-Fi e 4G/5G. Todos os 3 bloqueiam pornografia.</p>
+<p class="sub">Vale para o iPhone inteiro: Safari, apps, Wi-Fi e 4G/5G. Nenhum app é bloqueado: todos continuam funcionando.</p>
 <label class="f" for="dns">Serviço de filtro</label>
 <select id="dns"></select>
 <p class="note" id="dnsNote"></p>
 </section>
 
 <section class="card">
-<h2>Regras extras (opcional)</h2>
-<div id="rules"></div>
-</section>
-
-
-<section class="card">
-<h2>Nome do perfil</h2>
-<label class="f" for="pname">Como aparece nos Ajustes</label>
-<input class="txt" id="pname" value="Escudo" maxlength="40">
+<h2>Seu plano</h2>
+<p class="sub">Cada passo fecha uma brecha. Marque conforme for fazendo. Fica salvo neste aparelho.</p>
+<ul class="plan" id="plan"></ul>
 </section>
 </div>
 
 <style>
 aside{position:sticky;top:16px}
 @media(max-width:820px){aside{position:static}}
-.sum{background:var(--deep);color:#fff;border-radius:18px;padding:22px}
+.sum{background:var(--deep);color:#fff;border-radius:18px;padding:22px;margin-bottom:18px}
 .sum h2{font-size:24px;font-weight:900}
 .big{font-size:48px;font-weight:900;color:var(--sun);line-height:1;margin:14px 0 2px}
-.sum ul{list-style:none;padding:0;margin:14px 0 18px}
-.sum li{padding:7px 0 7px 28px;position:relative;border-top:1px solid #ffffff22;font-size:15px}
-.sum li::before{content:"";position:absolute;left:2px;top:12px;width:14px;height:14px;border-radius:4px;background:var(--sun)}
-.dl{width:100%;min-height:56px;border:0;border-radius:14px;background:var(--sun);color:#10162e;font-weight:900;font-size:18px;cursor:pointer}
-.dl:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.ghost{width:100%;min-height:44px;margin-top:10px;border:2px solid #ffffff55;border-radius:12px;background:transparent;color:#fff;font-weight:800;cursor:pointer}
+.dl{width:100%;min-height:56px;margin-top:18px;border:0;border-radius:14px;background:var(--sun);color:#10162e;font-weight:900;font-size:18px;cursor:pointer}
+.dl:focus-visible,.ghost:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ghost{min-height:44px;border:2px solid #ffffff55;border-radius:12px;background:transparent;color:#fff;font-weight:800;cursor:pointer;padding:0 14px}
 #msg{font-size:14px;margin:10px 0 0;color:#dfe6ff;min-height:1em}
+.days{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.days input{min-height:44px;border:2px solid #ffffff55;border-radius:12px;background:transparent;color:#fff;padding:0 10px;color-scheme:dark}
+.days label{font-size:14px;color:#dfe6ff;width:100%}
+.lead{color:#dfe6ff;margin:8px 0 0;font-size:15px}
 </style>
 <aside>
 <div class="sum">
-<h2>Seu perfil</h2>
-<div class="big" id="count">0</div><div>proteções ativas</div>
-<ul id="list"></ul>
+<h2>Seu escudo</h2>
+<div class="big" id="count">0 de 6</div><div>passos do plano feitos</div>
 <button class="dl" id="dl">Baixar perfil para o iPhone</button>
 <p class="ver" id="ver"></p>
 <p id="msg" role="status"></p>
+</div>
+<div class="sum">
+<h2>Dias firme</h2>
+<div class="big" id="dias">–</div><div id="diasT">Escolha o dia em que começou.</div>
+<div class="days">
+<label for="start">Comecei em</label>
+<input type="date" id="start">
+<button class="ghost" type="button" id="hoje">Começar hoje</button>
+</div>
+<p class="lead">Se escorregar, não apague o que já fez. Recomece a contagem e continue. Cada dia conta.</p>
 </div>
 </aside>
 </div></main>
 
 <style>
 .how{padding:10px 0 40px}
-.how h2{font-size:clamp(26px,5vw,36px);font-weight:900;margin-bottom:16px}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s}
-@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.steps{grid-template-columns:1fr}}
-.steps div{background:var(--soft);border-radius:16px;padding:16px;counter-increment:s}
-.steps div::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;margin-bottom:8px}
-.steps b:first-child{display:block}
-.warn{margin-top:22px;border-left:6px solid var(--sun);background:var(--soft);border-radius:0 16px 16px 0;padding:16px 18px}
+.how h2{font-size:clamp(26px,5vw,36px);font-weight:900;margin-bottom:6px}
+.how .lead2{color:var(--mute);margin:0 0 14px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.opts{grid-template-columns:1fr}}
+.opts>div{background:var(--soft);border-radius:16px;padding:18px}
+.opts h3{font-size:19px;font-weight:900;margin-bottom:8px}
+.opts ol,.opts ul{margin:0;padding-left:20px}.opts li{margin:5px 0}
+.opts code{background:var(--bg);border-radius:6px;padding:1px 6px;font-weight:700}
+.tag{display:inline-block;background:var(--sun);color:#10162e;font-size:13px;font-weight:900;border-radius:99px;padding:2px 10px;margin-bottom:8px}
+.blk{margin-top:30px}
+.warn{margin-top:30px;border-left:6px solid var(--sun);background:var(--soft);border-radius:0 16px 16px 0;padding:16px 18px}
 .warn h3{font-size:19px;font-weight:900;margin-bottom:6px}
 .warn ul{margin:0;padding-left:20px}
 .warn li{margin:4px 0}
 </style>
 <section class="how"><div class="wrap">
-<h2>Como instalar</h2>
-<div class="steps">
-<div><b>Abra no Safari</b>Precisa ser o Safari. O Chrome no iPhone não instala perfis.</div>
-<div><b>Baixe</b>Toque em "Baixar perfil" e depois em Permitir.</div>
-<div><b>Instale</b>Ajustes › Perfil Baixado › Instalar. O iPhone pede o Face ID ou o código de desbloqueio dele. É normal: não é o código do Tempo de Uso.</div>
-<div><b>Vire app</b>No Safari, toque em Compartilhar › Adicionar à Tela de Início. Quando sair perfil novo, aparece um aviso amarelo no topo.</div>
-<div><b>Ligue o filtro do iPhone</b>Ajustes › Tempo de Uso › Restrições de Conteúdo e Privacidade › Restrições de Conteúdo › Conteúdo da Web › <b>Limitar Sites Adultos</b>. Continua valendo no Safari mesmo se o perfil for apagado.</div>
-<div><b>Tranque</b>Em Restrições, deixe <b>Instalar Apps: Não Permitir</b> (barra apps de VPN). Depois peça para outra pessoa criar o código do Tempo de Uso. Sem esse código, não dá para mudar o passo 5 nem este.</div>
+
+<div class="blk" id="gatilho">
+<h2>Apps que são gatilho</h2>
+<p class="lead2">X, Reddit, Instagram, Telegram e outros mostram conteúdo adulto dentro do próprio app, e o filtro nem sempre pega. Faça isso para cada app que te puxa.</p>
+<div class="opts">
+<div><span class="tag">Mais forte</span><h3>Apague o app</h3><ol>
+<li>Segure o ícone › Remover App › Apagar App.</li>
+<li>Com <b>Instalar Apps: Não Permitir</b> ligado, ele não volta sem o código da outra pessoa.</li></ol></div>
+<div><span class="tag">Se precisa do app</span><h3>Limite de 1 minuto</h3><ol>
+<li>Ajustes › Tempo de Uso › Limites de Apps › Adicionar Limite.</li>
+<li>Escolha o app, coloque <b>1 minuto</b> e ligue <b>Bloquear ao Fim do Limite</b>.</li>
+<li>Passou do minuto, só com o código.</li></ol></div>
+<div><span class="tag">Feche o site também</span><h3>Nunca Permitir</h3><ol>
+<li>Restrições de Conteúdo › Conteúdo da Web › Limitar Sites Adultos › <b>Nunca Permitir</b> › Adicionar Site.</li>
+<li>X: <code>x.com</code> e <code>twitter.com</code>. Reddit: <code>reddit.com</code>.</li>
+<li>Vale no Safari.</li></ol></div>
 </div>
+</div>
+
+<div class="blk">
+<h2>Na hora do impulso</h2>
+<p class="lead2">O bloqueio te dá tempo. Use esse tempo assim:</p>
+<div class="opts">
+<div><h3>Mude de lugar</h3>Levante, saia do cômodo, beba água, tome um banho. A vontade costuma passar em 15 a 20 minutos.</div>
+<div><h3>Celular fora do quarto</h3>À noite, carregue o celular em outro cômodo. Tédio, cansaço e solidão são os gatilhos mais comuns.</div>
+<div><h3>Fale com alguém</h3>Mande mensagem para um amigo, mesmo sem contar o motivo. Se ficar pesado, conversar com um profissional ajuda muito.</div>
+</div>
+</div>
+
 <div class="warn">
 <h3>Para o bloqueio segurar</h3>
 <ul>
 <li>O iPhone mostra "Não verificado" porque o perfil é caseiro. É normal.</li>
-<li>Num iPhone comum, o perfil pode ser apagado em Ajustes › Geral › VPN e Gerenciamento de Dispositivos, e o código do Tempo de Uso não impede isso. Se ele for apagado, o "Limitar Sites Adultos" (passo 5) continua segurando o Safari.</li>
-<li>Um app de VPN fura o filtro do perfil. O CleanBrowsing bloqueia os sites de VPN e o "Instalar Apps: Não Permitir" (passo 6) impede baixar apps de VPN.</li>
+<li>O perfil pode ser apagado em Ajustes › Geral › VPN e Gerenciamento de Dispositivos, e o código do Tempo de Uso não impede isso. Por isso os passos 2 e 3 do plano são essenciais: continuam valendo sem o perfil.</li>
+<li>Um app de VPN fura o filtro do perfil. O CleanBrowsing bloqueia os sites de VPN e o passo 3 impede baixar apps de VPN.</li>
 <li>Instale só este perfil. Se já instalou um perfil antigo, apague ele antes.</li>
-<li>Para mudar uma regra, gere de novo e instale por cima. O perfil novo substitui o antigo.</li>
+<li>Para trocar o serviço de filtro, gere de novo e instale por cima. O perfil novo substitui o antigo.</li>
 </ul>
-</div>
-<style>
-.x{margin-top:26px}
-.x h2{margin-bottom:6px}
-.x>p{color:var(--mute);margin:0 0 14px}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media(max-width:700px){.opts{grid-template-columns:1fr}}
-.opts>div{background:var(--soft);border-radius:16px;padding:18px}
-.opts h3{font-size:19px;font-weight:900;margin-bottom:8px}
-.opts ol{margin:0;padding-left:20px}.opts li{margin:5px 0}
-.opts code{background:var(--bg);border-radius:6px;padding:1px 6px;font-weight:700}
-.tag{display:inline-block;background:var(--sun);color:#10162e;font-size:13px;font-weight:900;border-radius:99px;padding:2px 10px;margin-bottom:8px}
-</style>
-<div class="x">
-<h2>Bloquear o X</h2>
-<p>O perfil não consegue bloquear um app pelo nome num iPhone comum. Use as duas partes abaixo juntas: o app do X para de funcionar e não dá para instalar de novo sem o código.</p>
-<div class="opts">
-<div><span class="tag">Parte 1 · bloqueia o X inteiro</span><h3>NextDNS (grátis)</h3><ol>
-<li>Crie uma conta em nextdns.io.</li>
-<li><b>Parental Control</b>: ative <b>Block Pornography</b> e <b>Enforce SafeSearch</b>.</li>
-<li><b>Denylist</b>: adicione <code>x.com</code>, <code>twitter.com</code>, <code>twimg.com</code> e <code>t.co</code>.</li>
-<li><b>Setup</b>: abra o link apple.nextdns.io e instale o perfil.</li>
-<li>Apague o perfil Escudo antes, para não ter dois filtros.</li></ol></div>
-<div><span class="tag">Parte 2 · bloqueia o download</span><h3>Tempo de Uso</h3><ol>
-<li>Ajustes › Tempo de Uso › Restrições de Conteúdo e Privacidade.</li>
-<li>Compras na iTunes e App Store › <b>Instalar Apps: Não Permitir</b>.</li>
-<li>Os apps que você já tem, incluindo o Claude, continuam funcionando.</li>
-<li>Para instalar um app novo, a pessoa com o código libera na hora.</li>
-<li>Se o X já estiver instalado: Limites de Apps › X › 1 minuto › <b>Bloquear ao Fim do Limite</b>.</li></ol></div>
-</div>
 </div>
 </div></section>
 
 <script>
 {
 const DNS=[
- {id:"cb",n:"CleanBrowsing Família (mais rígido)",url:"https://doh.cleanbrowsing.org/doh/family-filter/",ip:["185.228.168.168","185.228.169.168","2a0d:2a00:1::","2a0d:2a00:2::"],note:"Bloqueia pornografia, sites de VPN/proxy e força a Busca Segura no Google, Bing e YouTube."},
+ {id:"cb",n:"CleanBrowsing Família (mais rígido)",url:"https://doh.cleanbrowsing.org/doh/family-filter/",ip:["185.228.168.168","185.228.169.168","2a0d:2a00:1::","2a0d:2a00:2::"],note:"Bloqueia pornografia, sites de VPN/proxy e força a Busca Segura no Google, Bing e YouTube. Recomendado."},
  {id:"cf",n:"Cloudflare Família (mais rápido)",url:"https://family.cloudflare-dns.com/dns-query",ip:["1.1.1.3","1.0.0.3","2606:4700:4700::1113","2606:4700:4700::1003"],note:"Bloqueia pornografia e sites maliciosos. Não força a Busca Segura."},
  {id:"ag",n:"AdGuard Família",url:"https://family.adguard-dns.com/dns-query",ip:["94.140.14.15","94.140.15.16","2a10:50c0::bad1:ff","2a10:50c0::bad2:ff"],note:"Bloqueia pornografia, propaganda e força a Busca Segura."}];
-const RULES=[
- {id:"iap",t:"Bloquear compras dentro dos apps",s:"Moedas, skins e assinaturas",on:0},
- {id:"pass",t:"Pedir senha em toda compra",s:"App Store e iTunes",on:0},
- {id:"gc",t:"Bloquear estranhos no Game Center",s:"Adicionar amigos e partidas online",on:0},
- {id:"siri",t:"Siri sem palavrão",s:"E Siri desligada com a tela bloqueada",on:0},
- {id:"shot",t:"Bloquear capturas de tela",s:"Evita print de conversas e fotos",on:0}];
+const TA="Ajustes › Tempo de Uso › Restrições de Conteúdo e Privacidade (ligue no topo)";
+const PLAN=[
+ {id:"perfil",t:"Instale o perfil Escudo",s:"Abra este site <b>no Safari</b> e toque em Baixar perfil › Permitir. Depois Ajustes › Perfil Baixado › Instalar. O iPhone pede o Face ID ou o código dele: é normal."},
+ {id:"web",t:"Ligue o Limitar Sites Adultos",s:TA+" › Restrições de Conteúdo › Conteúdo da Web › <b>Limitar Sites Adultos</b>. Continua valendo no Safari mesmo sem o perfil."},
+ {id:"apps",t:"Bloqueie a instalação de apps",s:TA+" › Compras na iTunes e App Store › <b>Instalar Apps: Não Permitir</b>. Impede baixar VPN e navegadores que furam o filtro. Seus apps continuam funcionando."},
+ {id:"gatilho",t:"Corte os apps-gatilho",s:"Apague ou limite os apps que te puxam. Veja o guia <a href=\"#gatilho\">Apps que são gatilho</a>."},
+ {id:"chave",t:"Entregue a chave",s:"Ajustes › Tempo de Uso › <b>Bloquear Ajustes do Tempo de Uso</b>. Peça para alguém de confiança digitar o código e não te contar. Não precisa explicar o motivo. Faça este passo por último."},
+ {id:"outros",t:"Proteja os outros aparelhos",s:"iPad: instale este mesmo perfil. Computador: troque o DNS para <b>185.228.168.168</b> e <b>185.228.169.168</b>. Se não tiver outro aparelho, marque como feito."}];
 const $=i=>document.getElementById(i);
 // Para lançar um perfil novo: some 1 em VERSION e adicione a novidade no topo de NEWS.
-const VERSION=6;
-const NEWS=[{v:6,d:"19/12/2026",t:"Guia corrigido: o filtro do próprio iPhone (Limitar Sites Adultos) segura o Safari mesmo se o perfil for apagado."},{v:5,d:"19/12/2026",t:"Novo guia: como bloquear o X e o download dele, e qual senha o iPhone pede na instalação."},{v:4,d:"19/12/2026",t:"Bloqueia só sites adultos. Nenhum app é bloqueado."},{v:3,d:"19/12/2026",t:"Conteúdo adulto sempre bloqueado, apps comuns liberados e X bloqueado."}];
-let st={dns:"cb",rules:{},name:"Escudo"};
-RULES.forEach(r=>st.rules[r.id]=!!r.on);
-try{const s=JSON.parse(localStorage.getItem("escudo4")||"null");if(s)st={dns:DNS.some(d=>d.id===s.dns)?s.dns:st.dns,rules:{...st.rules,...s.rules},name:typeof s.name==="string"?s.name:st.name}}catch(e){}
-const save=()=>{try{localStorage.setItem("escudo4",JSON.stringify(st))}catch(e){}};
+const VERSION=7;
+const NEWS=[{v:7,d:"19/12/2026",t:"Site novo para uso pessoal: plano em 6 passos, guia de apps-gatilho e contador de dias."},{v:6,d:"19/12/2026",t:"Guia corrigido: o filtro do próprio iPhone (Limitar Sites Adultos) segura o Safari mesmo se o perfil for apagado."},{v:5,d:"19/12/2026",t:"Novo guia: como bloquear o X e o download dele, e qual senha o iPhone pede na instalação."}];
+let st={dns:"cb",plan:{},start:""};
+try{const o=JSON.parse(localStorage.getItem("escudo4")||"null");if(o&&DNS.some(d=>d.id===o.dns))st.dns=o.dns}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("escudo7")||"null");if(s)st={dns:DNS.some(d=>d.id===s.dns)?s.dns:st.dns,plan:{...s.plan},start:typeof s.start==="string"?s.start:""}}catch(e){}
+const save=()=>{try{localStorage.setItem("escudo7",JSON.stringify(st))}catch(e){}};
 
 $("dns").innerHTML=DNS.map(d=>`<option value="${d.id}">${d.n}</option>`).join("");
-$("rules").innerHTML=RULES.map(r=>`<div class="row"><div><b>${r.t}</b><span>${r.s}</span></div><span class="sw"><input type="checkbox" id="r_${r.id}" aria-label="${r.t}"><i></i></span></div>`).join("");
+$("plan").innerHTML=PLAN.map((p,i)=>`<li><input type="checkbox" id="p_${p.id}"><label for="p_${p.id}"><b>${i+1}. ${p.t}</b><span>${p.s}</span></label></li>`).join("");
 
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 function sync(){
  $("dns").value=st.dns;
  $("dnsNote").textContent=DNS.find(d=>d.id===st.dns).note;
- RULES.forEach(r=>$("r_"+r.id).checked=st.rules[r.id]);
- $("pname").value=st.name;
- const items=[];
- items.push("Sites pornográficos ("+DNS.find(d=>d.id===st.dns).n.split(" (")[0]+")");
- items.push("Nenhum app bloqueado");
- RULES.forEach(r=>st.rules[r.id]&&items.push(r.t.replace("Bloquear ","").replace(/^./,c=>c.toUpperCase())));
- $("list").innerHTML="";items.forEach(t=>{const li=document.createElement("li");li.textContent=t;$("list").appendChild(li)});
- $("count").textContent=items.length;save();
+ PLAN.forEach(p=>$("p_"+p.id).checked=!!st.plan[p.id]);
+ $("count").textContent=PLAN.filter(p=>st.plan[p.id]).length+" de "+PLAN.length;
+ $("start").value=st.start;$("start").max=iso(new Date());
+ if(st.start){const[y,m,d]=st.start.split("-").map(Number),t=new Date();
+  const n=Math.max(0,Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(y,m-1,d))/864e5));
+  $("dias").textContent=n;$("diasT").textContent=n===1?"dia desde que começou":"dias desde que começou";
+  $("hoje").textContent="Recomeçar hoje";}
+ else{$("dias").textContent="–";$("diasT").textContent="Escolha o dia em que começou.";$("hoje").textContent="Começar hoje"}
+ save();
 }
 $("dns").onchange=e=>{st.dns=e.target.value;sync()};
-RULES.forEach(r=>$("r_"+r.id).onchange=e=>{st.rules[r.id]=e.target.checked;sync()});
-$("pname").oninput=e=>{st.name=e.target.value;save()};
+PLAN.forEach(p=>$("p_"+p.id).onchange=e=>{st.plan[p.id]=e.target.checked;sync()});
+$("start").onchange=e=>{st.start=e.target.value;sync()};
+$("hoje").onclick=()=>{st.start=iso(new Date());sync()};
 
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const uid=()=>crypto.randomUUID?crypto.randomUUID().toUpperCase():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c=="x"?r:(r&3|8)).toString(16)}).toUpperCase();
 const k=(n,v)=>`<key>${n}</key>`+(typeof v==="boolean"?(v?"<true/>":"<false/>"):typeof v==="number"?`<integer>${v}</integer>`:Array.isArray(v)?`<array>${v.map(x=>`<string>${esc(x)}</string>`).join("")}</array>`:typeof v==="object"?`<dict>${Object.entries(v).map(([a,b])=>k(a,b)).join("")}</dict>`:`<string>${esc(v)}</string>`);
 const dict=o=>`<dict>${Object.entries(o).map(([a,b])=>k(a,b)).join("")}</dict>`;
 function build(){
- const R=st.rules,base="br.escudo.pessoal",pl=[];
- const r={PayloadType:"com.apple.applicationaccess",PayloadVersion:1,PayloadIdentifier:base+".restricoes",PayloadUUID:uid(),PayloadDisplayName:"Restrições de conteúdo"};
- if(R.iap)r.allowInAppPurchases=false;
- if(R.pass)r.forceITunesStorePasswordEntry=true;
- if(R.gc){r.allowAddingGameCenterFriends=false;r.allowMultiplayerGaming=false}
- if(R.siri){r.forceAssistantProfanityFilter=true;r.allowAssistantWhileLocked=false}
- if(R.shot)r.allowScreenShot=false;
- if(RULES.some(x=>R[x.id]))pl.push(r);
- const d=DNS.find(x=>x.id===st.dns);
- pl.push({PayloadType:"com.apple.dnsSettings.managed",PayloadVersion:1,PayloadIdentifier:base+".dns",PayloadUUID:uid(),PayloadDisplayName:"Filtro de sites adultos",DNSSettings:{DNSProtocol:"HTTPS",ServerURL:d.url,ServerAddresses:d.ip}});
- const top={PayloadType:"Configuration",PayloadVersion:1,PayloadIdentifier:base,PayloadUUID:uid(),PayloadDisplayName:st.name.trim()||"Escudo Família",PayloadDescription:"Versão "+VERSION+". Bloqueio de sites adultos. Nenhum app é bloqueado.",PayloadOrganization:"Escudo",PayloadRemovalDisallowed:false};
+ const base="br.escudo.pessoal",d=DNS.find(x=>x.id===st.dns);
+ const pl=[{PayloadType:"com.apple.dnsSettings.managed",PayloadVersion:1,PayloadIdentifier:base+".dns",PayloadUUID:uid(),PayloadDisplayName:"Filtro de sites adultos",DNSSettings:{DNSProtocol:"HTTPS",ServerURL:d.url,ServerAddresses:d.ip}}];
+ const top={PayloadType:"Configuration",PayloadVersion:1,PayloadIdentifier:base,PayloadUUID:uid(),PayloadDisplayName:"Escudo",PayloadDescription:"Versão "+VERSION+". Filtro contra pornografia. Nenhum app é bloqueado.",PayloadOrganization:"Escudo",PayloadRemovalDisallowed:false};
  return `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0">${dict(top).replace(/<\/dict>$/,"<key>PayloadContent</key><array>"+pl.map(dict).join("")+"</array></dict>")}</plist>`;
 }
 const msg=t=>$("msg").textContent=t;
 $("dl").onclick=()=>{
- const xml=build(),fn=(st.name.trim()||"Escudo").normalize("NFD").replace(/[^\w .-]/g,"").trim()+".mobileconfig";
- const url=URL.createObjectURL(new Blob([xml],{type:"application/x-apple-aspen-config"}));
- const a=document.createElement("a");a.href=url;a.download=fn;document.body.appendChild(a);a.click();a.remove();
+ const url=URL.createObjectURL(new Blob([build()],{type:"application/x-apple-aspen-config"}));
+ const a=document.createElement("a");a.href=url;a.download="Escudo.mobileconfig";document.body.appendChild(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(url),60000);
  msg(navigator.standalone?"Se nada aparecer, abra o site no Safari e baixe por lá. Depois vá em Ajustes › Perfil Baixado.":"Toque em Permitir. Depois vá em Ajustes › Perfil Baixado.");
  try{localStorage.setItem("escudo_ver",VERSION)}catch(e){}

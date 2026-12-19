@@ -3,11 +3,13 @@
 Site pessoal (GitHub Pages) que gera um perfil `.mobileconfig` para o iPhone do Ivo.
 Endereço: https://ivopires77.github.io/escudo/
 
-## O que o perfil faz hoje (versão 6)
-- Só filtro de DNS contra sites adultos (`com.apple.dnsSettings.managed`, DoH).
+## Objetivo
+Uso pessoal: ajudar o Ivo contra pornografia. O site tem o filtro, um plano em 6 passos (salvo no aparelho), guia de apps-gatilho, dicas para a hora do impulso e um contador de dias. Tom de apoio, sem julgamento.
+
+## O que o perfil faz hoje (versão 7)
+- Só filtro de DNS contra sites adultos (`com.apple.dnsSettings.managed`, DoH). Não tem mais payload de restrições.
 - Padrão: CleanBrowsing Família. Opções: Cloudflare Família e AdGuard Família.
 - **Nenhum app é bloqueado.** Classificação por idade bloqueou o app do Claude, por isso foi removida.
-- O payload de restrições (`com.apple.applicationaccess`) só entra se alguma "regra extra" for ligada.
 
 ## Limites já testados no iPhone do Ivo (não supervisionado)
 - Senha de remoção (`com.apple.profileRemovalPassword`) é ignorada: o perfil é removido sem senha.
