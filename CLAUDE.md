@@ -9,7 +9,7 @@ Uso pessoal: ajudar o Ivo contra pornografia. O site tem o filtro, um plano em 6
 ## O que o perfil faz hoje (versão 9)
 - Só filtro de DNS contra sites adultos (`com.apple.dnsSettings.managed`, DoH). Não tem mais payload de restrições.
 - **Discreto:** nada no iPhone pode revelar o objetivo. O perfil aparece só como "Configuração de DNS" (sem organização, payload "DNS", arquivo `DNS.mobileconfig`). Não usar "Escudo", "pornografia" ou "adulto" em nada que vá para o iPhone.
-- Padrão: CleanBrowsing Família. Opções: NextDNS (ID da conta do Ivo, DoH `https://apple.dns.nextdns.io/<id>`; bloqueia pornografia + X via Parental Control), Cloudflare Família e AdGuard Família.
+- Padrão: NextDNS (ID da conta do Ivo, DoH `https://apple.dns.nextdns.io/<id>`; bloqueia pornografia + X via Parental Control). Opções: CleanBrowsing Família, Cloudflare Família e AdGuard Família.
 - O iPhone usa um só filtro de DNS por vez: não dá para somar dois perfis de DNS.
 - **Nenhum app é bloqueado.** Classificação por idade bloqueou o app do Claude, por isso foi removida.
 

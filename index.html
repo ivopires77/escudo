@@ -241,7 +241,7 @@ const $=i=>document.getElementById(i);
 // Para lançar um perfil novo: some 1 em VERSION e adicione a novidade no topo de NEWS.
 const VERSION=9;
 const NEWS=[{v:9,d:"19/12/2026",t:"Nova opção NextDNS: bloqueia pornografia e o X, mesmo dentro do app."},{v:8,d:"19/12/2026",t:"Perfil discreto: aparece só como Configuração de DNS. Novo guia Sem rastros."},{v:7,d:"19/12/2026",t:"Site novo para uso pessoal: plano em 6 passos, guia de apps-gatilho e contador de dias."},{v:6,d:"19/12/2026",t:"Guia corrigido: o filtro do próprio iPhone (Limitar Sites Adultos) segura o Safari mesmo se o perfil for apagado."},{v:5,d:"19/12/2026",t:"Novo guia: como bloquear o X e o download dele, e qual senha o iPhone pede na instalação."}];
-let st={dns:"cb",nx:"",plan:{},start:""};
+let st={dns:"nx",nx:"",plan:{},start:""};
 try{const o=JSON.parse(localStorage.getItem("escudo4")||"null");if(o&&DNS.some(d=>d.id===o.dns))st.dns=o.dns}catch(e){}
 try{const s=JSON.parse(localStorage.getItem("escudo7")||"null");if(s)st={dns:DNS.some(d=>d.id===s.dns)?s.dns:st.dns,nx:typeof s.nx==="string"?s.nx:"",plan:{...s.plan},start:typeof s.start==="string"?s.start:""}}catch(e){}
 const save=()=>{try{localStorage.setItem("escudo7",JSON.stringify(st))}catch(e){}};
