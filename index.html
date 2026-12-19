@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Escudo</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Escudo">
+<meta name="theme-color" content="#1d4ed8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -18,6 +23,16 @@ button,input,select{font:inherit}
 </style>
 </head>
 <body>
+<style>
+#upd{display:none;background:var(--sun);color:#10162e}
+#upd.on{display:block}
+#upd .wrap{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+#upd b{display:block;font-size:18px;font-weight:900}
+#upd span{font-size:15px}
+#upd button{min-height:48px;border:0;border-radius:12px;background:#10162e;color:#fff;font-weight:900;padding:0 18px;cursor:pointer}
+.ver{font-size:14px;color:#dfe6ff;margin:6px 0 0}
+</style>
+<div id="upd" role="alert"><div class="wrap"><div><b id="updT"></b><span id="updD"></span></div><button type="button" id="updB">Baixar versão nova</button></div></div>
 
 <style>
 .hero{background:var(--blue);color:#fff;padding:36px 0 40px}
@@ -129,6 +144,7 @@ aside{position:sticky;top:16px}
 <div class="big" id="count">0</div><div>proteções ativas</div>
 <ul id="list"></ul>
 <button class="dl" id="dl">Baixar perfil para o iPhone</button>
+<p class="ver" id="ver"></p>
 <p id="msg" role="status"></p>
 </div>
 </aside>
@@ -137,7 +153,7 @@ aside{position:sticky;top:16px}
 <style>
 .how{padding:10px 0 40px}
 .how h2{font-size:clamp(26px,5vw,36px);font-weight:900;margin-bottom:16px}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:s}
 @media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.steps{grid-template-columns:1fr}}
 .steps div{background:var(--soft);border-radius:16px;padding:16px;counter-increment:s}
@@ -154,6 +170,7 @@ aside{position:sticky;top:16px}
 <div><b>Abra no Safari</b>Precisa ser o Safari. O Chrome no iPhone não instala perfis.</div>
 <div><b>Baixe</b>Toque em "Baixar perfil" e depois em Permitir.</div>
 <div><b>Instale</b>Ajustes › Perfil Baixado › Instalar. Digite o código do iPhone.</div>
+<div><b>Vire app</b>No Safari, toque em Compartilhar › Adicionar à Tela de Início. Quando sair perfil novo, aparece um aviso amarelo no topo.</div>
 <div><b>Tranque</b>Ative o Tempo de Uso com um código que outra pessoa cria para você.</div>
 </div>
 <div class="warn">
@@ -185,6 +202,9 @@ const RULES=[
 const APPS=[
  ["X (Twitter)","com.atebits.Tweetie2",1]];
 const $=i=>document.getElementById(i);
+// Para lançar um perfil novo: some 1 em VERSION e adicione a novidade no topo de NEWS.
+const VERSION=3;
+const NEWS=[{v:3,d:"19/12/2026",t:"Conteúdo adulto sempre bloqueado, apps comuns liberados e X bloqueado."}];
 let st={age:"f",dns:"cb",dnsOn:true,rules:{},apps:{},name:"Escudo"};
 RULES.forEach(r=>st.rules[r.id]=!!r.on);APPS.forEach(a=>st.apps[a[1]]=!!a[2]);
 try{const s=JSON.parse(localStorage.getItem("escudo4")||"null");if(s)st={...st,...s,age:"f",dnsOn:true,rules:{...st.rules,...s.rules},apps:{...st.apps,...s.apps}}}catch(e){}
@@ -239,7 +259,7 @@ function build(){
  if(st.dnsOn){const d=DNS.find(x=>x.id===st.dns);pl.push({PayloadType:"com.apple.dnsSettings.managed",PayloadVersion:1,PayloadIdentifier:base+".dns",PayloadUUID:uid(),PayloadDisplayName:"Filtro de sites adultos",DNSSettings:{DNSProtocol:"HTTPS",ServerURL:d.url,ServerAddresses:d.ip}})}
  const pw=$("rmpass").value;
  if(pw)pl.push({PayloadType:"com.apple.profileRemovalPassword",PayloadVersion:1,PayloadIdentifier:base+".senha",PayloadUUID:uid(),PayloadDisplayName:"Senha de remoção",RemovalPassword:pw});
- const top={PayloadType:"Configuration",PayloadVersion:1,PayloadIdentifier:base,PayloadUUID:uid(),PayloadDisplayName:st.name.trim()||"Escudo Família",PayloadDescription:"Bloqueio de sites adultos e de apps por classificação.",PayloadOrganization:"Escudo",PayloadRemovalDisallowed:false};
+ const top={PayloadType:"Configuration",PayloadVersion:1,PayloadIdentifier:base,PayloadUUID:uid(),PayloadDisplayName:st.name.trim()||"Escudo Família",PayloadDescription:"Versão "+VERSION+". Bloqueio de sites adultos e de apps por classificação.",PayloadOrganization:"Escudo",PayloadRemovalDisallowed:false};
  return `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0">${dict(top).replace(/<\/dict>$/,"<key>PayloadContent</key><array>"+pl.map(dict).join("")+"</array></dict>")}</plist>`;
 }
 const msg=t=>$("msg").textContent=t;
@@ -249,7 +269,14 @@ $("dl").onclick=()=>{
  const a=document.createElement("a");a.href=url;a.download=fn;document.body.appendChild(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(url),60000);
  msg("Toque em Permitir. Depois vá em Ajustes › Perfil Baixado.");
+ try{localStorage.setItem("escudo_ver",VERSION)}catch(e){}
+ $("upd").classList.remove("on");
 };
+$("updB").onclick=()=>{$("dl").click();window.scrollTo({top:0})};
+{let got=0;try{got=+localStorage.getItem("escudo_ver")||0}catch(e){}
+ const n=NEWS[0];
+ $("ver").textContent="Perfil versão "+VERSION+" · "+n.d;
+ if(got<VERSION){$("updT").textContent=got?"Perfil novo disponível (versão "+VERSION+")":"Baixe seu perfil (versão "+VERSION+")";$("updD").textContent=n.t;$("upd").classList.add("on")}}
 sync();
 }
 </script>
